@@ -4,8 +4,6 @@
 
 A comparative study of Bayesian network structures and probabilistic inference algorithms for disease prediction using symptoms and risk factors.
 
-> **Project status:** In planning and development. The network designs and experiments below describe the intended implementation. Final dataset, features, and network dependencies are subject to selection and validation.
-
 ## Overview
 
 Bayesian networks represent uncertain relationships between variables using directed acyclic graphs (DAGs) and conditional probability tables (CPTs). Given observed symptoms and risk factors, a Bayesian network can infer a posterior probability distribution over a disease variable, even when some information is unavailable.
