@@ -1,4 +1,3 @@
-
 from pathlib import Path
 
 import numpy as np
@@ -11,6 +10,9 @@ from models.extended_bayes import train_extended_network
 from inference.enumeration import enumeration_inference
 
 from utils.preprocessing import FEATURES, TARGET
+
+from evaluation.results import save_dataframe, MODEL_EVALUATION
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -286,11 +288,20 @@ def run_model_comparison():
     ):
         print(comparison.to_string())
 
+    # Save results for the GUI and report.
+    path = save_dataframe(
+        comparison.rename_axis("Model").reset_index(),
+        MODEL_EVALUATION
+    )
+
+    print(f"\nResults saved to: {path}")
+
     print("\n" + "=" * 65)
     print("MODEL EVALUATION COMPLETED")
     print("=" * 65)
 
     return comparison
+
 
 if __name__ == "__main__":
     run_model_comparison()
